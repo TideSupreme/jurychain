@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JuryChain — Shark Tank Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #1A1A2E;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 40px; padding: 40px 20px;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .slide-num {
+    position: absolute; bottom: 24px; right: 32px;
+    font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 600;
+  }
+
+  /* Slide 1: Title */
+  .s1 { background: linear-gradient(135deg, #1A1A2E 0%, #2D1B4E 50%, #1A1A2E 100%); color: #fff; justify-content: center; align-items: center; text-align: center; }
+  .s1 .icon { width: 72px; height: 72px; border-radius: 16px; background: linear-gradient(135deg, #6C3C9F, #8B5CBF); margin: 0 auto 32px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(108,60,159,0.4); }
+  .s1 h1 { font-size: 56px; font-weight: 800; letter-spacing: -1px; }
+  .s1 .tag { font-size: 22px; color: #D4A843; font-weight: 600; margin-top: 4px; }
+  .s1 .sub { font-size: 18px; color: rgba(255,255,255,0.55); margin-top: 24px; max-width: 600px; line-height: 1.6; }
+
+  /* Slide 2: Problem */
+  .s2 { background: #fff; color: #1A1A2E; padding: 80px 100px; }
+  .s2 h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+  .s2 .subtitle { color: #6C3C9F; font-size: 16px; font-weight: 600; margin-bottom: 32px; }
+  .s2 .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .s2 .stat { background: #F8F6FA; border-radius: 12px; padding: 24px; text-align: center; }
+  .s2 .stat .num { font-size: 40px; font-weight: 800; color: #6C3C9F; }
+  .s2 .stat .label { font-size: 13px; color: #7B7B8B; margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .s2 .quote { border-left: 4px solid #D4A843; padding-left: 20px; color: #555; font-style: italic; font-size: 16px; line-height: 1.6; }
+
+  /* Slide 3: Solution */
+  .s3 { background: #fff; padding: 80px 100px; }
+  .s3 h2 { font-size: 36px; font-weight: 700; margin-bottom: 12px; color: #1A1A2E; }
+  .s3 .subtitle { color: #6C3C9F; font-size: 16px; font-weight: 600; margin-bottom: 40px; }
+  .s3 .flow { display: flex; gap: 24px; align-items: flex-start; }
+  .s3 .step { flex: 1; background: #F8F6FA; border-radius: 12px; padding: 24px; text-align: center; border: 1px solid #EDEBF0; }
+  .s3 .step .num { width: 40px; height: 40px; border-radius: 50%; background: #6C3C9F; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-weight: 700; font-size: 18px; }
+  .s3 .step h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .s3 .step p { font-size: 13px; color: #7B7B8B; line-height: 1.5; }
+
+  /* Slide 4: Why TideCloak */
+  .s4 { background: linear-gradient(135deg, #1A1A2E 0%, #2D1B4E 100%); color: #fff; padding: 80px 100px; }
+  .s4 h2 { font-size: 36px; font-weight: 700; margin-bottom: 12px; }
+  .s4 .subtitle { color: #D4A843; font-size: 16px; font-weight: 600; margin-bottom: 40px; }
+  .s4 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .s4 .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; }
+  .s4 .card h3 { font-size: 18px; font-weight: 700; color: #D4A843; margin-bottom: 6px; }
+  .s4 .card p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+  /* Slide 5: App Screenshot — Login */
+  .s5 { background: #fff; padding: 60px 100px; }
+  .s5 h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; color: #1A1A2E; }
+  .s5 .screen { background: linear-gradient(135deg, #1A1A2E 0%, #2D1B4E 40%, #1A1A2E 100%); border-radius: 12px; padding: 60px 40px; display: flex; align-items: center; justify-content: center; }
+  .s5 .card { background: #fff; border-radius: 24px; padding: 48px 40px; max-width: 440px; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,0.25); }
+  .s5 .card .icon { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, #6C3C9F, #8B5CBF); margin: 0 auto 24px; box-shadow: 0 8px 24px rgba(108,60,159,0.3); }
+  .s5 .card h3 { font-size: 28px; font-weight: 700; color: #1A1A2E; }
+  .s5 .card .tagline { color: #6C3C9F; font-size: 14px; font-weight: 600; margin: 4px 0 12px; }
+  .s5 .card .desc { color: #7B7B8B; font-size: 13px; line-height: 1.6; }
+  .s5 .card .btn { margin-top: 24px; padding: 14px 0; width: 100%; background: #6C3C9F; color: #fff; border-radius: 12px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(108,60,159,0.35); }
+  .s5 .chips { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .s5 .chip { background: #F4F0F8; color: #6C3C9F; padding: 6px 14px; border-radius: 24px; font-size: 11px; font-weight: 600; }
+
+  /* Slide 6: App Screenshot — Selection */
+  .s6 { background: #fff; padding: 60px 100px; }
+  .s6 h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; color: #1A1A2E; }
+  .s6 .screen { background: #FAFAFA; border-radius: 12px; padding: 40px; border: 1px solid #EDEBF0; }
+  .s6 .header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; border-bottom: 1px solid #EDEBF0; padding-bottom: 16px; }
+  .s6 .header .brand { font-weight: 700; font-size: 18px; color: #1A1A2E; }
+  .s6 .stats-row { display: flex; gap: 16px; margin-bottom: 24px; }
+  .s6 .stat-box { flex: 1; background: #fff; border-radius: 12px; padding: 16px; text-align: center; border: 1px solid #EDEBF0; }
+  .s6 .stat-box .n { font-size: 28px; font-weight: 700; }
+  .s6 .stat-box .l { font-size: 11px; color: #7B7B8B; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  .s6 .jurors { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .s6 .juror { padding: 12px 20px; border-radius: 12px; border: 2px solid #EDEBF0; text-align: center; font-weight: 600; font-size: 14px; }
+  .s6 .form-area { background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #EDEBF0; }
+  .s6 .form-area label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; color: #1A1A2E; }
+  .s6 .form-area select, .s6 .form-area textarea { width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #D0CDD6; font-size: 13px; font-family: inherit; margin-bottom: 12px; }
+  .s6 .form-area .submit-btn { padding: 12px 32px; background: #6C3C9F; color: #fff; border: none; border-radius: 12px; font-weight: 600; font-size: 14px; }
+
+  /* Slide 7: Impact */
+  .s7 { background: linear-gradient(135deg, #2D1B4E 0%, #6C3C9F 100%); color: #fff; padding: 80px 100px; justify-content: center; }
+  .s7 h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+  .s7 .subtitle { color: #D4A843; font-size: 16px; font-weight: 600; margin-bottom: 40px; }
+  .s7 .audience { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .s7 .aud { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 32px 24px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+  .s7 .aud .emoji { font-size: 36px; margin-bottom: 12px; }
+  .s7 .aud h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .s7 .aud p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+  /* Slide 8: Close */
+  .s8 { background: #1A1A2E; color: #fff; justify-content: center; align-items: center; text-align: center; }
+  .s8 .icon { width: 72px; height: 72px; border-radius: 16px; background: linear-gradient(135deg, #6C3C9F, #8B5CBF); margin: 0 auto 32px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(108,60,159,0.4); }
+  .s8 h2 { font-size: 42px; font-weight: 800; }
+  .s8 p { font-size: 18px; color: rgba(255,255,255,0.6); margin-top: 16px; max-width: 600px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide s1">
+  <div class="icon">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="6" x2="12" y2="12"/><line x1="12" y1="12" x2="16.5" y2="12"/></svg>
+  </div>
+  <h1>JuryChain</h1>
+  <div class="tag">Verifiable Jury Selection</div>
+  <div class="sub">Every peremptory strike co-signed. Every sequence sealed immutable. For the first time, a jury you can prove was fair.</div>
+  <div class="slide-num">1 / 8</div>
+</div>
+
+<!-- Slide 2: Problem -->
+<div class="slide s2">
+  <h2>The Peremptory Strike Problem</h2>
+  <div class="subtitle">Batson v. Kentucky banned race-based strikes in 1986. It didn't work.</div>
+  <div class="stats">
+    <div class="stat"><div class="num">60M</div><div class="label">Americans summoned yearly</div></div>
+    <div class="stat"><div class="num">1986</div><div class="label">Batson ruling — still ignored</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">Auditable strike records exist</div></div>
+  </div>
+  <div class="quote">"I didn't like his demeanor." — The judge nods. The strike stands. There is no audit, no appeal, no fix.</div>
+  <div class="slide-num">2 / 8</div>
+</div>
+
+<!-- Slide 3: Solution -->
+<div class="slide s3">
+  <h2>How JuryChain Works</h2>
+  <div class="subtitle">Cryptographic strikes, not paper forms.</div>
+  <div class="flow">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Authenticate with Tide</h3>
+      <p>Attorneys log in via TideCloak. DPoP-bound sessions ensure token theft is a non-event.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>M-of-N Co-Signed Strikes</h3>
+      <p>Every peremptory strike requires Defense + Prosecution + Observer co-signatures. No single party can strike alone.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Immutable Audit Log</h3>
+      <p>Strikes are sealed into a Tide-encrypted log. Anyone can verify the jury was constitutional — no trust required.</p>
+    </div>
+  </div>
+  <div class="slide-num">3 / 8</div>
+</div>
+
+<!-- Slide 4: Why TideCloak -->
+<div class="slide s4">
+  <h2>Why Only TideCloak Makes This Possible</h2>
+  <div class="subtitle">Without Tide, you'd need a trusted custodian — the exact person who can be bribed.</div>
+  <div class="grid">
+    <div class="card">
+      <h3>🔐 doEncrypt + doDecrypt</h3>
+      <p>Strike logs are encrypted under identity keys. The server physically cannot read who was struck — no subpoena can extract what the server never possessed.</p>
+    </div>
+    <div class="card">
+      <h3>✍️ Forseti Contracts (M-of-N)</h3>
+      <p>Each strike is signed under a policy enforced in the token: Defense + Prosecution + Observer must co-sign. Policy cannot be bypassed client-side.</p>
+    </div>
+    <div class="card">
+      <h3>🔗 DPoP-Bound Tokens</h3>
+      <p>Attorney sessions are bound to device keys. A stolen token is cryptographically inert on another device — no impersonating opposing counsel.</p>
+    </div>
+    <div class="card">
+      <h3>📋 IGA Change-Sets</h3>
+      <p>Every strike is cryptographically approved, not just logged. Appeals courts can verify the entire selection process without trusting a single human's word.</p>
+    </div>
+  </div>
+  <div class="slide-num">4 / 8</div>
+</div>
+
+<!-- Slide 5: Login Screen -->
+<div class="slide s5">
+  <h2>Login — The Cover of the Pitch</h2>
+  <div class="screen">
+    <div class="card">
+      <div class="icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><circle cx="12" cy="12" r="8"/></svg>
+      </div>
+      <h3>JuryChain</h3>
+      <div class="tagline">Verifiable Jury Selection</div>
+      <div class="desc">Every peremptory strike co-signed. Every sequence sealed immutable. For the first time, a jury you can prove was fair.</div>
+      <div class="chips">
+        <span class="chip">M-of-N Strikes</span>
+        <span class="chip">Immutable Audit Log</span>
+        <span class="chip">Public Verification</span>
+      </div>
+      <div class="btn">Continue with Tide</div>
+    </div>
+  </div>
+  <div class="slide-num">5 / 8</div>
+</div>
+
+<!-- Slide 6: Selection Screen -->
+<div class="slide s6">
+  <h2>Jury Selection — Live Strike Recording</h2>
+  <div class="screen">
+    <div class="header">
+      <span class="brand">JuryChain / State v. Morrison</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="n" style="color:#D4A843">3</div><div class="l">Pending</div></div>
+      <div class="stat-box"><div class="n" style="color:#3A8C5C">2</div><div class="l">Seated</div></div>
+      <div class="stat-box"><div class="n" style="color:#C8464A">3</div><div class="l">Struck</div></div>
+    </div>
+    <div class="jurors">
+      <span class="juror" style="border-color:#3A8C5C;color:#3A8C5C">#3 Seated</span>
+      <span class="juror" style="border-color:#C8464A;color:#C8464A">#7 Struck</span>
+      <span class="juror" style="border-color:#C8464A;color:#C8464A">#12 Struck</span>
+      <span class="juror" style="border-color:#EDEBF0">#15 Pending</span>
+      <span class="juror" style="border-color:#EDEBF0">#21 Pending</span>
+      <span class="juror" style="border-color:#3A8C5C;color:#3A8C5C">#28 Seated</span>
+    </div>
+    <div class="form-area">
+      <label>Select Juror</label>
+      <select><option>Juror #15</option></select>
+      <label>Striking Party</label>
+      <select><option>Defense Counsel</option></select>
+      <label>Reason (optional)</label>
+      <textarea placeholder="Enter reason for the strike..."></textarea>
+      <button class="submit-btn" style="cursor:pointer">Record Strike</button>
+    </div>
+  </div>
+  <div class="slide-num">6 / 8</div>
+</div>
+
+<!-- Slide 7: Impact -->
+<div class="slide s7">
+  <h2>Who This Is For</h2>
+  <div class="subtitle">A fair jury is a constitutional right. Now it's provable.</div>
+  <div class="audience">
+    <div class="aud">
+      <div class="emoji">⚖️</div>
+      <h3>Defendants</h3>
+      <p>Never wonder if your jury was stacked. Verify the strike log yourself.</p>
+    </div>
+    <div class="aud">
+      <div class="emoji">🏛️</div>
+      <h3>Appeals Courts</h3>
+      <p>Audit a jury selection in minutes, not months. Cryptographic proof replaces testimony.</p>
+    </div>
+    <div class="aud">
+      <div class="emoji">👥</div>
+      <h3>Citizens</h3>
+      <p>If you're summoned, your fate is decided by rules — not by someone's hidden hand.</p>
+    </div>
+  </div>
+  <div class="slide-num">7 / 8</div>
+</div>
+
+<!-- Slide 8: Close -->
+<div class="slide s8">
+  <div class="icon">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  </div>
+  <h2>JuryChain</h2>
+  <p>The Constitution guarantees an impartial jury. For the first time, we can prove you got one — because TideCloak made the human gatekeeper obsolete.</p>
+  <div class="slide-num">8 / 8</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+Demo-grade TideCloak integration; not production-ready because core business routes/actions are client-only, DPoP proof enforcement and Forseti policy gates are missing, and audit immutability is not actually enforced.

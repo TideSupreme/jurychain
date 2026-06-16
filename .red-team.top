@@ -1,0 +1,1 @@
+High: Main jury-selection workflows are not server-authenticated or policy-gated; middleware protects only `/protected`, while `/selection`, `/cases`, `/verify`, `/strikes`, and `/home` remain client-side/demo routes.
